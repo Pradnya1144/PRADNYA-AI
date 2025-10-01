@@ -1,0 +1,383 @@
+python -u "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/preprocess.py"
+pyenv shell 3.9.18
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % python -u "/Users/pradnyakamble/Desktop/COLLEGE VS 
+CODES AND JUPYTER DATA/AI DRUG GIT/preprocess.py"
+Traceback (most recent call last):
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/compat/_optional.py", line 135, in import_optional_dependency
+    module = importlib.import_module(name)
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1030, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1007, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 984, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'openpyxl'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/preprocess.py", line 15, in <module>
+    df = load_data()
+  File "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/preprocess.py", line 6, in load_data
+    df = pd.read_excel(path)
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/excel/_base.py", line 495, in read_excel
+    io = ExcelFile(
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/excel/_base.py", line 1567, in __init__
+    self._reader = self._engines[engine](
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/excel/_openpyxl.py", line 552, in __init__
+    import_optional_dependency("openpyxl")
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/compat/_optional.py", line 138, in import_optional_dependency
+    raise ImportError(msg)
+ImportError: Missing optional dependency 'openpyxl'.  Use pip or conda to install openpyxl.
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % pyenv shell 3.9.18
+pyenv: shell integration not enabled. Run `pyenv init' for instructions.
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % pip install openpyxl
+
+Collecting openpyxl
+  Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting et-xmlfile (from openpyxl)
+  Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+Installing collected packages: et-xmlfile, openpyxl
+Successfully installed et-xmlfile-2.0.0 openpyxl-3.1.5
+
+[notice] A new release of pip is available: 25.1.1 -> 25.2
+[notice] To update, run: pip install --upgrade pip
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % python -u "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/preprocess
+.py"
+Dataset Loaded Successfully!
+Shape: (67, 11)
+Columns: ['Drug Name', 'PubChem CID', 'SMILES', 'Molecular Weight', 'LogP', 'H-bond Donors', 'H-bond Acceptors', 'Physiological Charge', 'Bioavailability', 'Rule of Five', 'Pka (ACID)']
+      Drug Name PubChem CID                                             SMILES  ...  Bioavailability  Rule of Five  Pka (ACID)
+0   Amoxicillin       33613  [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@...  ...                1           YES        3.23
+1    Ampicillin   CHEMBL174  [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@...  ...                1           YES        3.24
+2  Piperacillin   CHEMBL702  [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@...  ...                1            NO        3.49
+3  Ticarcillin-  CHEMBL1449  [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@...  ...                1           YES        3.09
+4     Cefazolin  CHEMBL1435  [H][C@]12SCC(CSC3=NN=C(C)S3)=C(N1C(=O)[C@H]2NC...  ...                1           YES        2.84
+
+[5 rows x 11 columns]
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % python -u "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/clustering
+.py"
+Traceback (most recent call last):
+  File "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/clustering.py", line 30, in <module>
+    clustered_df = cluster_drugs()
+  File "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/clustering.py", line 9, in cluster_drugs
+    df = pd.read_excel(input_path)
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/excel/_base.py", line 495, in read_excel
+    io = ExcelFile(
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/excel/_base.py", line 1550, in __init__
+    ext = inspect_excel_format(
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/excel/_base.py", line 1402, in inspect_excel_format
+    with get_handle(
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/common.py", line 882, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'data/drug_dataset.xlsx'
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % python -u "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/clustering
+.py"
+Traceback (most recent call last):
+  File "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/clustering.py", line 28, in <module>
+    clustered_df = cluster_drugs()
+  File "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/clustering.py", line 23, in cluster_drugs
+    df.to_csv(output_path, index=False)
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/core/generic.py", line 3967, in to_csv
+    return DataFrameRenderer(formatter).to_csv(
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/formats/format.py", line 1014, in to_csv
+    csv_formatter.save()
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/formats/csvs.py", line 251, in save
+    with get_handle(
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/common.py", line 749, in get_handle
+    check_parent_directory(str(handle))
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/common.py", line 616, in check_parent_directory
+    raise OSError(rf"Cannot save file into a non-existent directory: '{parent}'")
+OSError: Cannot save file into a non-existent directory: 'results'
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT %  python -u "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/main.py"
+Traceback (most recent call last):
+  File "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/main.py", line 9, in <module>
+    df = pd.read_excel('drug-dataset-2.xlsx')
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/excel/_base.py", line 495, in read_excel
+    io = ExcelFile(
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/excel/_base.py", line 1550, in __init__
+    ext = inspect_excel_format(
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/excel/_base.py", line 1402, in inspect_excel_format
+    with get_handle(
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/common.py", line 882, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'drug-dataset-2.xlsx'
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % python -u "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/main.py"
+      Drug Name PubChem CID                                             SMILES  ...  Bioavailability  Rule of Five  Pka (ACID)
+0   Amoxicillin       33613  [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@...  ...                1           YES        3.23
+1    Ampicillin   CHEMBL174  [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@...  ...                1           YES        3.24
+2  Piperacillin   CHEMBL702  [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@...  ...                1            NO        3.49
+3  Ticarcillin-  CHEMBL1449  [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@...  ...                1           YES        3.09
+4     Cefazolin  CHEMBL1435  [H][C@]12SCC(CSC3=NN=C(C)S3)=C(N1C(=O)[C@H]2NC...  ...                1           YES        2.84
+
+[5 rows x 11 columns]
+Drug Name               0
+PubChem CID             0
+SMILES                  0
+Molecular Weight        0
+LogP                    0
+H-bond Donors           0
+H-bond Acceptors        0
+Physiological Charge    0
+Bioavailability         0
+Rule of Five            0
+Pka (ACID)              0
+dtype: int64
+Drug-like molecules: 44
+      Drug Name Synthesis Feasibility
+0   Amoxicillin                  High
+1    Ampicillin                  High
+2  Piperacillin                   Low
+3  Ticarcillin-                  High
+4     Cefazolin                  High
+Bioavailability model accuracy: 1.00
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % pip install pandas tensorflow rdkit-pypi
+
+Requirement already satisfied: pandas in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (2.2.3)
+Requirement already satisfied: tensorflow in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (2.19.0)
+Requirement already satisfied: rdkit-pypi in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (2022.9.5)
+Requirement already satisfied: numpy>=1.22.4 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from pandas) (2.0.2)
+Requirement already satisfied: python-dateutil>=2.8.2 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from pandas) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from pandas) (2025.1)
+Requirement already satisfied: tzdata>=2022.7 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from pandas) (2025.1)
+Requirement already satisfied: absl-py>=1.0.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (2.1.0)
+Requirement already satisfied: astunparse>=1.6.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (1.6.3)
+Requirement already satisfied: flatbuffers>=24.3.25 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (25.2.10)
+Requirement already satisfied: gast!=0.5.0,!=0.5.1,!=0.5.2,>=0.2.1 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (0.6.0)
+Requirement already satisfied: google-pasta>=0.1.1 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (0.2.0)
+Requirement already satisfied: libclang>=13.0.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (18.1.1)
+Requirement already satisfied: opt-einsum>=2.3.2 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (3.4.0)
+Requirement already satisfied: packaging in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (24.2)
+Requirement already satisfied: protobuf!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,<6.0.0dev,>=3.20.3 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (5.29.3)
+Requirement already satisfied: requests<3,>=2.21.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (2.32.3)
+Requirement already satisfied: setuptools in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (78.1.0)
+Requirement already satisfied: six>=1.12.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (1.17.0)
+Requirement already satisfied: termcolor>=1.1.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (2.5.0)
+Requirement already satisfied: typing-extensions>=3.6.6 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (4.12.2)
+Requirement already satisfied: wrapt>=1.11.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (1.17.2)
+Requirement already satisfied: grpcio<2.0,>=1.24.3 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (1.71.0)
+Requirement already satisfied: tensorboard~=2.19.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (2.19.0)
+Requirement already satisfied: keras>=3.5.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (3.9.0)
+Requirement already satisfied: h5py>=3.11.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (3.13.0)
+Requirement already satisfied: ml-dtypes<1.0.0,>=0.5.1 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (0.5.1)
+Requirement already satisfied: tensorflow-io-gcs-filesystem>=0.23.1 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorflow) (0.37.1)
+Requirement already satisfied: charset-normalizer<4,>=2 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from requests<3,>=2.21.0->tensorflow) (3.4.1)
+Requirement already satisfied: idna<4,>=2.5 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from requests<3,>=2.21.0->tensorflow) (3.10)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from requests<3,>=2.21.0->tensorflow) (2.3.0)
+Requirement already satisfied: certifi>=2017.4.17 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from requests<3,>=2.21.0->tensorflow) (2025.1.31)
+Requirement already satisfied: markdown>=2.6.8 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorboard~=2.19.0->tensorflow) (3.7)
+Requirement already satisfied: tensorboard-data-server<0.8.0,>=0.7.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorboard~=2.19.0->tensorflow) (0.7.2)
+Requirement already satisfied: werkzeug>=1.0.1 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from tensorboard~=2.19.0->tensorflow) (3.1.3)
+Requirement already satisfied: Pillow in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from rdkit-pypi) (11.1.0)
+Requirement already satisfied: wheel<1.0,>=0.23.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from astunparse>=1.6.0->tensorflow) (0.45.1)
+Requirement already satisfied: rich in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from keras>=3.5.0->tensorflow) (13.9.4)
+Requirement already satisfied: namex in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from keras>=3.5.0->tensorflow) (0.0.8)
+Requirement already satisfied: optree in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from keras>=3.5.0->tensorflow) (0.14.1)
+Requirement already satisfied: importlib-metadata>=4.4 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from markdown>=2.6.8->tensorboard~=2.19.0->tensorflow) (8.6.1)
+Requirement already satisfied: zipp>=3.20 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from importlib-metadata>=4.4->markdown>=2.6.8->tensorboard~=2.19.0->tensorflow) (3.21.0)
+Requirement already satisfied: MarkupSafe>=2.1.1 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from werkzeug>=1.0.1->tensorboard~=2.19.0->tensorflow) (3.0.2)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from rich->keras>=3.5.0->tensorflow) (3.0.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from rich->keras>=3.5.0->tensorflow) (2.19.1)
+Requirement already satisfied: mdurl~=0.1 in /Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages (from markdown-it-py>=2.2.0->rich->keras>=3.5.0->tensorflow) (0.1.2)
+
+[notice] A new release of pip is available: 25.1.1 -> 25.2
+[notice] To update, run: pip install --upgrade pip
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % python -u "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/smiles gen
+eration.py"
+Traceback (most recent call last):
+  File "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/smiles generation.py", line 12, in <module>
+    df = pd.read_excel('drug-dataset-2.xlsx')
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/excel/_base.py", line 495, in read_excel
+    io = ExcelFile(
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/excel/_base.py", line 1550, in __init__
+    ext = inspect_excel_format(
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/excel/_base.py", line 1402, in inspect_excel_format
+    with get_handle(
+  File "/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/pandas/io/common.py", line 882, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'drug-dataset-2.xlsx'
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % python -u "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND JUPYTER DATA/AI DRUG GIT/smiles gen
+eration.py"
+/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/keras/src/layers/core/embedding.py:90: UserWarning: Argument `input_length` is deprecated. Just remove it.
+  warnings.warn(
+Epoch 1/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 22s 472ms/step - loss: 2.8362
+Epoch 2/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 21s 457ms/step - loss: 2.3255
+Epoch 3/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 21s 454ms/step - loss: 1.7538
+Epoch 4/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 432ms/step - loss: 1.3754
+Epoch 5/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 21s 460ms/step - loss: 1.3035
+Epoch 6/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 428ms/step - loss: 1.2135
+Epoch 7/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 438ms/step - loss: 1.1356
+Epoch 8/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 435ms/step - loss: 1.0922
+Epoch 9/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 435ms/step - loss: 1.0472
+Epoch 10/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 426ms/step - loss: 1.0256
+Epoch 11/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 437ms/step - loss: 0.9677
+Epoch 12/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 426ms/step - loss: 0.9510
+Epoch 13/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 431ms/step - loss: 0.9344
+Epoch 14/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 435ms/step - loss: 0.8787
+Epoch 15/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 434ms/step - loss: 0.8642
+Epoch 16/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 430ms/step - loss: 0.8339
+Epoch 17/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 435ms/step - loss: 0.8132
+Epoch 18/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 433ms/step - loss: 0.7832
+Epoch 19/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 430ms/step - loss: 0.7547
+Epoch 20/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 415ms/step - loss: 0.7391
+Seed: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@H](N)C1=CC=C(O)C=C1)C(O)=O
+[17:34:48] SMILES Parse Error: extra open parentheses while parsing: [H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C
+[17:34:48] SMILES Parse Error: check for mistakes around position 25:
+[17:34:48] C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C
+[17:34:48] ~~~~~~~~~~~~~~~~~~~~^
+[17:34:48] SMILES Parse Error: Failed parsing SMILES '[H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C' for input: '[H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C'
+Generated SMILES: [H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C
+Valid: False
+
+Seed: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@H](N)C1=CC=CC=C1)C(O)=O
+[17:34:54] SMILES Parse Error: extra open parentheses while parsing: [H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C
+[17:34:54] SMILES Parse Error: check for mistakes around position 25:
+[17:34:54] C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C
+[17:34:54] ~~~~~~~~~~~~~~~~~~~~^
+[17:34:54] SMILES Parse Error: Failed parsing SMILES '[H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C' for input: '[H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C'
+Generated SMILES: [H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C
+Valid: False
+
+Seed: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@H](NC(=O)N1CCN(CC)C(=O)C1=O)C1=CC=CC=C1)C(O)=O
+[17:34:59] SMILES Parse Error: extra open parentheses while parsing: [H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C
+[17:34:59] SMILES Parse Error: check for mistakes around position 25:
+[17:34:59] C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C
+[17:34:59] ~~~~~~~~~~~~~~~~~~~~^
+[17:34:59] SMILES Parse Error: Failed parsing SMILES '[H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C' for input: '[H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C'
+Generated SMILES: [H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C
+Valid: False
+
+Seed: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@H](C(O)=O)C1=CSC=C1)C(O)=O
+[17:35:04] SMILES Parse Error: extra open parentheses while parsing: [H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C
+[17:35:04] SMILES Parse Error: check for mistakes around position 25:
+[17:35:04] C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C
+[17:35:04] ~~~~~~~~~~~~~~~~~~~~^
+[17:35:04] SMILES Parse Error: Failed parsing SMILES '[H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C' for input: '[H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C'
+Generated SMILES: [H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C
+Valid: False
+
+Seed: [H][C@]12SCC(CSC3=NN=C(C)S3)=C(N1C(=O)[C@H]2NC(=O)CN1C=NN=N1)C(O)=O
+[17:35:08] SMILES Parse Error: extra open parentheses while parsing: [H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C
+[17:35:08] SMILES Parse Error: check for mistakes around position 25:
+[17:35:08] C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C
+[17:35:08] ~~~~~~~~~~~~~~~~~~~~^
+[17:35:08] SMILES Parse Error: Failed parsing SMILES '[H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C' for input: '[H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C'
+Generated SMILES: [H][C@]12SCC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C
+Valid: False
+
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % python -u "/Users/pradnyakamble/Desktop/COLLEGE VS CODES AND J
+UPYTER DATA/AI DRUG GIT/molecule generation.py"
+/Users/pradnyakamble/.pyenv/versions/3.9.18/lib/python3.9/site-packages/keras/src/layers/core/embedding.py:90: UserWarning: Argument `input_length` is deprecated. Just remove it.
+  warnings.warn(
+Epoch 1/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 408ms/step - loss: 2.8348
+Epoch 2/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 406ms/step - loss: 2.2419
+Epoch 3/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 18s 401ms/step - loss: 1.7141
+Epoch 4/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 20s 434ms/step - loss: 1.4034
+Epoch 5/20
+ 3/46 ━━━━━━━━━━━━━━━━━━━━ 17s 412ms/step - loss: 1.3736op
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 410ms/step - loss: 1.2857
+Epoch 6/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 414ms/step - loss: 1.2026
+Epoch 7/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 411ms/step - loss: 1.1601
+Epoch 8/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 409ms/step - loss: 1.0882
+Epoch 9/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 419ms/step - loss: 1.0485
+Epoch 10/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 408ms/step - loss: 1.0129
+Epoch 11/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 415ms/step - loss: 0.9853
+Epoch 12/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 412ms/step - loss: 0.9743
+Epoch 13/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 403ms/step - loss: 0.9253
+Epoch 14/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 408ms/step - loss: 0.9262
+Epoch 15/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 404ms/step - loss: 0.8940
+Epoch 16/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 413ms/step - loss: 0.8551
+Epoch 17/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 412ms/step - loss: 0.8434
+Epoch 18/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 411ms/step - loss: 0.8201
+Epoch 19/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 410ms/step - loss: 0.7858
+Epoch 20/20
+46/46 ━━━━━━━━━━━━━━━━━━━━ 19s 405ms/step - loss: 0.7757
+Seed: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@H](N)C1=CC=C(O)C=C1)C(O)=O
+[17:58:44] SMILES Parse Error: syntax error while parsing: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(
+[17:58:44] SMILES Parse Error: check for mistakes around position 110:
+[17:58:44] (=O)C(=O)C(=O)C(=O)C(
+[17:58:44] ~~~~~~~~~~~~~~~~~~~~^
+[17:58:44] SMILES Parse Error: Failed parsing SMILES '[H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(' for input: '[H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C('
+Generated SMILES: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(
+Valid molecule: False
+
+Seed: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@H](N)C1=CC=CC=C1)C(O)=O
+[17:58:48] SMILES Parse Error: syntax error while parsing: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(
+[17:58:48] SMILES Parse Error: check for mistakes around position 110:
+[17:58:48] (=O)C(=O)C(=O)C(=O)C(
+[17:58:48] ~~~~~~~~~~~~~~~~~~~~^
+[17:58:48] SMILES Parse Error: Failed parsing SMILES '[H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(' for input: '[H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C('
+Generated SMILES: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(
+Valid molecule: False
+
+Seed: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@H](NC(=O)N1CCN(CC)C(=O)C1=O)C1=CC=CC=C1)C(O)=O
+[17:58:53] SMILES Parse Error: syntax error while parsing: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(
+[17:58:53] SMILES Parse Error: check for mistakes around position 110:
+[17:58:53] (=O)C(=O)C(=O)C(=O)C(
+[17:58:53] ~~~~~~~~~~~~~~~~~~~~^
+[17:58:53] SMILES Parse Error: Failed parsing SMILES '[H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(' for input: '[H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C('
+Generated SMILES: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(
+Valid molecule: False
+
+Seed: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)[C@H](C(O)=O)C1=CSC=C1)C(O)=O
+[17:58:58] SMILES Parse Error: syntax error while parsing: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(
+[17:58:58] SMILES Parse Error: check for mistakes around position 110:
+[17:58:58] (=O)C(=O)C(=O)C(=O)C(
+[17:58:58] ~~~~~~~~~~~~~~~~~~~~^
+[17:58:58] SMILES Parse Error: Failed parsing SMILES '[H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(' for input: '[H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C('
+Generated SMILES: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(
+Valid molecule: False
+
+Seed: [H][C@]12SCC(CSC3=NN=C(C)S3)=C(N1C(=O)[C@H]2NC(=O)CN1C=NN=N1)C(O)=O
+[17:59:02] SMILES Parse Error: syntax error while parsing: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(
+[17:59:02] SMILES Parse Error: check for mistakes around position 110:
+[17:59:02] (=O)C(=O)C(=O)C(=O)C(
+[17:59:02] ~~~~~~~~~~~~~~~~~~~~^
+[17:59:02] SMILES Parse Error: Failed parsing SMILES '[H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(' for input: '[H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C('
+Generated SMILES: [H][C@]12SC(C)(C)[C@@H](N1C(=O)[C@H]2NC(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(=O)C(
+Valid molecule: False
+
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % stop
+zsh: command not found: stop
+pradnyakamble@PRADNYAs-MacBook-Air AI DRUG GIT % 
